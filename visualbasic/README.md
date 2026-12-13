@@ -9,7 +9,9 @@ Solvers used as part of the [Advent of Code](https://adventofcode.com/) puzzle c
 
 ## Running the Project
 
-1. Run `dotnet run`
+1. Run `dotnet run <year> <day> [<inputfile>]`
+
+If the input file is not specified, it finds `inputs/<year>_<day>.txt` relative to the execution location.
 
 ## Common Pitfalls
 
