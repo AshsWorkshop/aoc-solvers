@@ -4,52 +4,53 @@ Imports System
 ' Timing happens through Stopwatch.StartNew, Stop(), then Stopwatch.Elapsed.TotalMilliseconds
 
 Module Program
-    ' For part 1 of the puzzle
-    Function Part1(ByVal input As String) As Integer
-        ' Counter for floors
+    ' For part 1 of the puzzle.
+    Function Part1(input as Byte()) As Integer
+        ' Counter for floors.
         Dim floor As Integer = 0
 
-        ' Loop through each character in the string
-        For Each direction As Char in input
-            ' Check for up or down
-            If direction = "(" Then
-                floor += 1
-            Else
-                floor -= 1
-            End If
+        ' Loop through each byte using index-for.
+        ' While it would be appropriate to use GetUpperBound(0),
+        ' since it is one-dimensional, using Length is faster.
+        For i As Integer = 0 To input.Length - 1
+            ' Add for up or down.
+            ' (: 00101000 -> 00101001 -> 01010010 -> 10 (2) ->  1
+            ' ): 00101001 -> 00101010 -> 01010100 -> 00 (0) -> -1
+            floor += (((input(i) + 1) << 1) And 2) - 1
         Next
 
-        ' Return the floor number
+        ' Return the floor number.
         Return floor
     End Function
 
     'For part 2 of the puzzle
-    Function Part2(ByVal input as String) As Integer
-        ' Counter for floors
-        Dim floor As Integer = 0
+    Function Part2(input as Byte()) As Integer
+        ' Counter for floors.
+        Dim floor as Integer = 0
 
-        ' Loop through each character in string via index
+        ' Loop through each byte using index-for.
+        ' While it would be appropriate to use GetUpperBound(0),
+        ' since it is one-dimensional, using Length is faster.
         For i As Integer = 0 To input.Length - 1
-            ' Check for up or down
-            If input(i) = "(" Then
-                floor += 1
-            Else
-                floor -= 1
-            End If
+            ' Add for up or down.
+            ' (: 00101000 -> 00101001 -> 01010010 -> 10 (2) ->  1
+            ' ): 00101001 -> 00101010 -> 01010100 -> 00 (0) -> -1
+            floor += (((input(i) + 1) << 1) And 2) - 1
 
-            ' Check if reached basement
+            ' Check if reached basement.
+            ' I don't think there's anything faster here than regular If.
             If floor < 0 Then
-                return i + 1
+                Return i + 1
             End If
         Next
 
-        ' If not found, return -1
+        ' If not found, return -1.
         Return -1
     End Function
 
     Sub Main(args As String())
-        ' Read the file into a string
-        Dim input As String = System.IO.File.ReadAllText("input.txt", System.Text.Encoding.UTF8)
+        ' Read the file as byte array.
+        Dim input() As Byte = System.IO.File.ReadAllBytes("input.txt")
 
         ' Print solutions
         Console.WriteLine("Part 1: " & Part1(input))
