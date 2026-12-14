@@ -5,8 +5,8 @@ Module Program
     Function Main(args As String()) As Integer
         ' Make sure there are at least two arguments and at most three.
         If args.Length < 2 Or args.Length > 3 Then
-            Console.WriteLine("Invalid number of arguments!")
-            Console.WriteLine("Must be: run <year> <day> [<inputfile>]")
+            Console.WriteLine("Error: Invalid number of arguments!")
+            Console.WriteLine("Usage: run <year> <day> [<inputfile>]")
             Return 1
         End If
 

@@ -1,0 +1,35 @@
+{
+    "name": "Development Environment",
+    "build": {
+        "dockerfile": "../Dockerfile",
+        "context": ".."
+    },
+    
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "false",
+            "username": "dev",
+            "userUid": 1234,
+            "userGid": 1234,
+            "upgradePackages": "true"
+        }
+    },
+    
+    // Setup git ownership to work in dev container
+    // DO NOT USE in production (CVE-2022-24765)
+    "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+    
+    // Privileged mode for Docker-in-Docker
+    "privileged": true,
+
+    "mounts": [
+        {
+            // Mount .ssh folder
+            "source": "${localEnv:HOME}${localEnv:USERPROFILE}/.ssh",
+            "target": "/home/dev/.ssh",
+            "type": "bind"
+        }
+    ],
+    
+    "remoteUser": "dev"
+}
