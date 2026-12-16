@@ -22,7 +22,7 @@ Namespace Global.Year2015
             Return floor
         End Function
 
-        'For part 2 of the puzzle
+        ' For part 2 of the puzzle
         Private Function Part2(input as Byte()) As Integer
             ' Counter for floors.
             Dim floor as Integer = 0
