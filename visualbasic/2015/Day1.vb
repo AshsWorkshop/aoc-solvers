@@ -47,9 +47,9 @@ Namespace Global.Year2015
             Return -1
         End Function
 
-        Public Sub Solve(ByVal InputLocation As String) Implements AdventOfCode.Core.Solver.Solve
+        Public Sub Solve(ByVal inputLocation As String) Implements AdventOfCode.Core.Solver.Solve
             ' Read the file as byte array.
-            Dim input() As Byte = System.IO.File.ReadAllBytes(InputLocation)
+            Dim input() As Byte = System.IO.File.ReadAllBytes(inputLocation)
 
             ' Print solutions
             Console.WriteLine("Part 1: " & AdventOfCode.Core.TimeFunction("Part 1", (Function() Part1(input))))

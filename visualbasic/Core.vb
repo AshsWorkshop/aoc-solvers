@@ -10,8 +10,8 @@ Namespace Global.AdventOfCode
             ' Solves the challenge using the given input.
             ' 
             ' Parameters:
-            ' - InputLocation: The location of the input file.
-            Sub Solve(ByVal InputLocation As String)
+            ' - inputLocation: The location of the input file.
+            Sub Solve(ByVal inputLocation As String)
         End Interface
 
         ' Finds and runs the solver for the given AoC challenge.
@@ -19,15 +19,15 @@ Namespace Global.AdventOfCode
         ' in the global namespace 'Year{AocYear}'.
         '
         ' Parameters
-        ' - Year: The year of the AoC challenge.
-        ' - Day: The day of the AoC challenge.
-        ' - InputLocation: The location of the file containing the puzzle input.
-        Public Sub RunSolver(ByVal Year As Integer, ByVal Day As Integer, ByVal InputLocation As String)
+        ' - year: The year of the AoC challenge.
+        ' - day: The day of the AoC challenge.
+        ' - inputLocation: The location of the file containing the puzzle input.
+        Public Sub RunSolver(ByVal year As Integer, ByVal day As Integer, ByVal inputLocation As String)
             ' Create solver through reflection and call.
             ' We use GetExecutingAssembly() as the solvers should be in the
             ' same project.
-            Dim solver As AdventOfCode.Core.Solver = System.Reflection.Assembly.GetExecutingAssembly().CreateInstance($"Year{Year}.Day{Day}Solver")
-            solver.Solve(InputLocation)
+            Dim solver As AdventOfCode.Core.Solver = System.Reflection.Assembly.GetExecutingAssembly().CreateInstance($"Year{year}.Day{day}Solver")
+            solver.Solve(inputLocation)
         End Sub
 
         ' A simple supplier implementation, representing a function
@@ -43,7 +43,7 @@ Namespace Global.AdventOfCode
         ' - supplier: The supplied function to run.
         public Function TimeFunction(Of t)(ByVal name as String, ByVal supplier As AdventOfCode.Core.Supplier(Of t)) As t
             #If DebugTime Then
-                ' Creat stopwatch and run iterations
+                ' Creat stopwatch and run iterations.
                 Dim iterations As Integer = 50
                 Dim sw As Stopwatch = Stopwatch.StartNew
                 For i As Integer = 0 To iterations - 1
@@ -51,12 +51,12 @@ Namespace Global.AdventOfCode
                 Next
                 sw.Stop()
 
-                ' Use nanosecond resolution for timing
+                ' Use nanosecond resolution for timing.
                 Dim elaspedPerIteration As TimeSpan = sw.Elapsed / iterations
                 Dim message As String = name & " Runtime: "
 
-                ' Display time taken
-                ' This should not take more than minutes, so resolution will start from there
+                ' Display time taken.
+                ' This should not take more than minutes, so resolution will start from there.
                 If elaspedPerIteration.Minutes > 0 Then
                     message += elaspedPerIteration.TotalMinutes.ToString("0.00 min")
                 Else If elaspedPerIteration.Seconds > 0 Then
@@ -65,7 +65,7 @@ Namespace Global.AdventOfCode
                     message += elaspedPerIteration.TotalMilliseconds.ToString("0.00 ms")
                 Else If elaspedPerIteration.Microseconds > 0 Then
                     message += elaspedPerIteration.TotalMicroseconds.ToString("0.00 us")
-                Else ' Nanoseconds
+                Else ' Nanoseconds.
                     message += elaspedPerIteration.TotalNanoseconds.ToString("0.00 ns")
                 End If
 
