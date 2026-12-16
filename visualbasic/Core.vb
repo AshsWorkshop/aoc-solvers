@@ -29,5 +29,49 @@ Namespace Global.AdventOfCode
             Dim solver As AdventOfCode.Core.Solver = System.Reflection.Assembly.GetExecutingAssembly().CreateInstance($"Year{Year}.Day{Day}Solver")
             solver.Solve(InputLocation)
         End Sub
+
+        ' A simple supplier implementation, representing a function
+        ' with no arguments returning a value.
+        Delegate Function Supplier(Of t)() As t
+
+        ' Times the provided function by running it fifty times. This
+        ' Is only enabled if the `DebugTime` constant is set during
+        ' build time.
+        '
+        ' Parameters
+        ' - name: The debug name of the supplied function.
+        ' - supplier: The supplied function to run.
+        public Function TimeFunction(Of t)(ByVal name as String, ByVal supplier As AdventOfCode.Core.Supplier(Of t)) As t
+            #If DebugTime Then
+                ' Creat stopwatch and run iterations
+                Dim iterations As Integer = 50
+                Dim sw As Stopwatch = Stopwatch.StartNew
+                For i As Integer = 0 To iterations - 1
+                    supplier()
+                Next
+                sw.Stop()
+
+                ' Use nanosecond resolution for timing
+                Dim elaspedPerIteration As TimeSpan = sw.Elapsed / iterations
+                Dim message As String = name & " Runtime: "
+
+                ' Display time taken
+                ' This should not take more than minutes, so resolution will start from there
+                If elaspedPerIteration.Minutes > 0 Then
+                    message += elaspedPerIteration.TotalMinutes.ToString("0.00 min")
+                Else If elaspedPerIteration.Seconds > 0 Then
+                    message += elaspedPerIteration.TotalSeconds.ToString("0.00 s")
+                Else If elaspedPerIteration.Milliseconds > 0 Then
+                    message += elaspedPerIteration.TotalMilliseconds.ToString("0.00 ms")
+                Else If elaspedPerIteration.Microseconds > 0 Then
+                    message += elaspedPerIteration.TotalMicroseconds.ToString("0.00 us")
+                Else ' Nanoseconds
+                    message += elaspedPerIteration.TotalNanoseconds.ToString("0.00 ns")
+                End If
+
+                Console.WriteLine(message)
+            #End If
+            return supplier()
+        End Function
     End Module
 End Namespace

@@ -52,8 +52,8 @@ Namespace Global.Year2015
             Dim input() As Byte = System.IO.File.ReadAllBytes(InputLocation)
 
             ' Print solutions
-            Console.WriteLine("Part 1: " & Part1(input))
-            Console.WriteLine("Part 2: " & Part2(input))
+            Console.WriteLine("Part 1: " & AdventOfCode.Core.TimeFunction("Part 1", (Function() Part1(input))))
+            Console.WriteLine("Part 2: " & AdventOfCode.Core.TimeFunction("Part 2", (Function() Part2(input))))
         End Sub
     End Class
 End Namespace
