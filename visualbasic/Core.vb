@@ -41,10 +41,10 @@ Namespace Global.AdventOfCode
         ' Parameters
         ' - name: The debug name of the supplied function.
         ' - supplier: The supplied function to run.
-        public Function TimeFunction(Of t)(ByVal name as String, ByVal supplier As AdventOfCode.Core.Supplier(Of t)) As t
+        ' - iterations: The number of times to run the supplied function.
+        public Function TimeFunction(Of t)(ByVal name as String, ByVal supplier As AdventOfCode.Core.Supplier(Of t), Optional ByVal iterations As Integer = 50) As t
             #If DebugTime Then
                 ' Creat stopwatch and run iterations.
-                Dim iterations As Integer = 50
                 Dim sw As Stopwatch = Stopwatch.StartNew
                 For i As Integer = 0 To iterations - 1
                     supplier()
