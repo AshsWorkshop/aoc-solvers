@@ -28,6 +28,12 @@
             "source": "${localEnv:HOME}${localEnv:USERPROFILE}/.ssh",
             "target": "/home/dev/.ssh",
             "type": "bind"
+        },
+        {
+            // Mount inputs folder
+            "source": "../inputs",
+            "target": "${containerWorkspaceFolder}/inputs",
+            "type": "bind"
         }
     ],
     

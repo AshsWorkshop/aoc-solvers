@@ -8,6 +8,6 @@ Solvers used as part of the [Advent of Code](https://adventofcode.com/) puzzle c
     1. Windows: `./run.ps1 <language> <year> <day> [<inputfile>]`
     2. Unix-Like: `./run.sh <language> <year> <day> [<inputfile>]`
 
-If the input file is not specified, it finds `inputs/<year>_<day>.txt` relative to the language root directory.
+If the input file is not specified, it finds `inputs/<year>_<day>.txt` relative to the run directory.
 
 Docker Engine is required to run the scripts.

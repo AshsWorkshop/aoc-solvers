@@ -18,4 +18,4 @@ fi
 # Navigate to the directory and create the container.
 cd $LANGUAGE_DIR
 docker build -q -t $LANGUAGE_DIR . > /dev/null
-docker container run --rm $LANGUAGE_DIR ./run.sh $2 $3 $4
+docker container run --rm --mount type=bind,src=../inputs,dst=/src/inputs $LANGUAGE_DIR ./run.sh $2 $3 $4

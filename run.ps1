@@ -18,5 +18,5 @@ param (
 $ImageName = (Split-Path $Language -Leaf)
 Push-Location $Language
 docker build -q -t $ImageName . | Out-Null
-docker container run --rm $ImageName ./run.sh $Year $Day $Path
+docker container run --rm --mount type=bind,src=../inputs,dst=/src/inputs $ImageName ./run.sh $Year $Day $Path
 Pop-Location
