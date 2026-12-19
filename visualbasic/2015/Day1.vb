@@ -13,9 +13,9 @@ Namespace Global.Year2015
             ' since it is one-dimensional, using Length is faster.
             For i As Integer = 0 To input.Length - 1
                 ' Add for up or down.
-                ' (: 00101000 -> 00101001 -> 01010010 -> 10 (2) ->  1
-                ' ): 00101001 -> 00101010 -> 01010100 -> 00 (0) -> -1
-                floor += (((input(i) + 1) << 1) And 2) - 1
+                ' (: 00101000 -> 0 -> 1 -> 10 (2) ->  1
+                ' ): 00101001 -> 1 -> 0 -> 00 (0) -> -1
+                floor += (((input(i) And 1) Xor 1) << 1) - 1
             Next
 
             ' Return the floor number.
@@ -32,9 +32,9 @@ Namespace Global.Year2015
             ' since it is one-dimensional, using Length is faster.
             For i As Integer = 0 To input.Length - 1
                 ' Add for up or down.
-                ' (: 00101000 -> 00101001 -> 01010010 -> 10 (2) ->  1
-                ' ): 00101001 -> 00101010 -> 01010100 -> 00 (0) -> -1
-                floor += (((input(i) + 1) << 1) And 2) - 1
+                ' (: 00101000 -> 0 -> 1 -> 10 (2) ->  1
+                ' ): 00101001 -> 1 -> 0 -> 00 (0) -> -1
+                floor += (((input(i) And 1) Xor 1) << 1) - 1
 
                 ' Check if reached basement.
                 ' I don't think there's anything faster here than regular If.
