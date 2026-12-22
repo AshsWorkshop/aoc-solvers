@@ -1,0 +1,9 @@
+ARG PROJECT_NAME
+
+FROM ${PROJECT_NAME}.base
+ARG PROJECT_NAME
+
+# Setup files and workdir
+COPY ./${PROJECT_NAME} /src/
+COPY ./inputs /src/inputs/
+WORKDIR /src

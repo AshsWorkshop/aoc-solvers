@@ -15,7 +15,11 @@ if [ ! -d "$LANGUAGE_DIR" ]; then
     exit 2
 fi
 
-# Navigate to the directory and create the container.
-cd $LANGUAGE_DIR
-docker build -q -t $LANGUAGE_DIR . > /dev/null
-docker container run --rm --mount type=bind,src=../inputs,dst=/src/inputs $LANGUAGE_DIR ./run.sh $2 $3 $4
+# Create the container.
+
+# Build base followed by main image.
+docker build -q -t "${LANGUAGE_DIR}.base" $LANGUAGE_DIR > /dev/null
+docker build -f Dockerfile.cli -q -t $LANGUAGE_DIR --build-arg PROJECT_NAME=$LANGUAGE_DIR . > /dev/null
+
+# Run the script.
+docker container run --rm $LANGUAGE_DIR ./run.sh $2 $3 $4

@@ -16,4 +16,5 @@ INPUT_FILE=${3:-"inputs/${YEAR}_${DAY}.txt"}
 # Run program with arguments.
 LabVIEWCLI -OperationName RunVI \
     -VIPath $(readlink -f "$YEAR/$DAY.vi") $(readlink -f $INPUT_FILE) \
-    -LabVIEWPath /usr/local/natinst/LabVIEW-2026-64/labview -Headless
+    -LabVIEWPath /usr/local/natinst/LabVIEW-2026-64/labview \
+    -Verbosity Minimal -Headless

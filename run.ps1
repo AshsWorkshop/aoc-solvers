@@ -14,9 +14,12 @@ param (
     [string]$Path
 )
 
-# Navigate to the directory and create the container.
+# Create the container.
 $ImageName = (Split-Path $Language -Leaf)
-Push-Location $Language
-docker build -q -t $ImageName . | Out-Null
-docker container run --rm --mount type=bind,src=../inputs,dst=/src/inputs $ImageName ./run.sh $Year $Day $Path
-Pop-Location
+
+# Build base followed by main image.
+docker build -q -t "${ImageName}.base" $Language | Out-Null
+docker build -f Dockerfile.cli -q -t $ImageName --build-arg PROJECT_NAME=$ImageName . | Out-Null
+
+# Run the script.
+docker container run --rm $ImageName ./run.sh $Year $Day $Path
