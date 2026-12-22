@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Run script for Visual Basic program
+# Run script for LabVIEW program
 
 # Make sure there are either two or three arguments.
 if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
