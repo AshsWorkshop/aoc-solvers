@@ -51,7 +51,7 @@ Namespace Global.Year2015
             ' Read the file as byte array.
             Dim input() As Byte = System.IO.File.ReadAllBytes(inputLocation)
 
-            ' Print solutions
+            ' Print solutions.
             Console.WriteLine("Part 1: " & AdventOfCode.Core.TimeFunction("Part 1", (Function() Part1(input))))
             Console.WriteLine("Part 2: " & AdventOfCode.Core.TimeFunction("Part 2", (Function() Part2(input))))
         End Sub
